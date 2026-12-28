@@ -1,0 +1,2855 @@
+.
+
+
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHT Online Testing Platform — B.T.V.I</title>
+<style>
+  :root {
+    --navy: #14324c;
+    --navy-dark: #0d2235;
+    --navy-soft: #1d4669;
+    --gold: #eeb21b;
+    --gold-hover: #d89d0c;
+    --gold-soft: #fef8e6;
+    --azure: #0284c7;
+    --emerald: #059669;
+    --rose: #e11d48;
+    --violet: #6d28d9;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #64748b;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 10px 25px -5px rgba(20, 50, 76, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
+  .brand-sub { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .nav-pill {
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .nav-pill:hover { color: var(--navy); background: rgba(255,255,255,0.65); }
+  .nav-pill.active { background: var(--navy); color: #ffffff; box-shadow: var(--shadow-sm); }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-navy { background: var(--navy); color: #ffffff; }
+  .btn-navy:hover:not(:disabled) { background: var(--navy-soft); }
+  .btn-gold { background: var(--gold); color: var(--navy-dark); font-weight: 700; }
+  .btn-gold:hover:not(:disabled) { background: var(--gold-hover); }
+  .btn-outline { background: #ffffff; color: #334155; border-color: var(--border-strong); }
+  .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: var(--navy); color: var(--navy); }
+  .btn-soft { background: #f1f5f9; color: var(--navy); }
+  .btn-soft:hover:not(:disabled) { background: #e2e8f0; }
+  .btn-emerald { background: var(--emerald); color: #ffffff; }
+  .btn-emerald:hover:not(:disabled) { background: #047857; }
+  .btn-danger { background: var(--rose); color: #ffffff; }
+  .btn-danger-soft { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+  .btn-lg { padding: 12px 22px; font-size: 15px; border-radius: 10px; }
+
+  /* Inputs */
+  input[type="text"], input[type="number"], input[type="search"], select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+  }
+  input:focus, select:focus, textarea:focus {
+    background: #ffffff;
+    border-color: var(--navy);
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 5px;
+  }
+
+  /* Main container */
+  .page-wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  /* Hero Section (Wayground style) */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .hero-banner {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e4b72 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(238, 178, 27, 0.22) 0%, rgba(238, 178, 27, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(238, 178, 27, 0.16);
+    border: 1px solid rgba(238, 178, 27, 0.45);
+    color: #fde68a;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero-banner h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hero-banner p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 540px;
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-crest-box {
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .join-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .join-card h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .join-card p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .code-entry-row {
+    display: flex;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+  }
+  .code-entry-row input {
+    border: 0;
+    background: transparent;
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--navy);
+  }
+  .code-entry-row input:focus { outline: none; background: transparent; }
+  .quick-codes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .code-chip {
+    background: var(--gold-soft);
+    color: var(--navy);
+    border: 1px solid #f7d982;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .code-chip:hover { background: var(--gold); }
+
+  /* Filter Bar & Quiz Grid */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .section-head h2 { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-pill {
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: #475569;
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-pill:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-pill.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .quiz-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .quiz-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .quiz-card-top {
+    height: 8px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+  }
+  .quiz-card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .quiz-tags { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .dept-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .code-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #92400e;
+    background: var(--gold-soft);
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .quiz-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+  .quiz-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+  .quiz-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #475569;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    font-family: var(--mono);
+  }
+  .quiz-card-foot {
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .quiz-card-foot .btn { flex: 1; }
+
+  /* Player View (Wayground Test / Practice Runner) */
+  .player-shell {
+    min-height: calc(100vh - 68px);
+    background: #0f2438;
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .player-inner {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+  .player-topbar {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .player-stu-info { display: flex; align-items: center; gap: 12px; }
+  .player-pill {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .player-pill.gold { background: var(--gold); color: var(--navy-dark); font-weight: 800; }
+  .player-pill.danger { background: var(--rose); color: #ffffff; }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold) 0%, #38bdf8 100%);
+    transition: width 0.25s ease;
+  }
+  .player-workspace {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 18px;
+    align-items: start;
+    flex: 1;
+  }
+  .player-workspace.no-sidebar { grid-template-columns: 1fr; max-width: 920px; width: 100%; margin: 0 auto; }
+  .q-stage {
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .q-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-type-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+    background: #e0f2fe;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .q-prompt {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.4;
+  }
+
+  /* Wayground vibrant option tiles */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .opt-tile {
+    position: relative;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    padding: 18px 18px 18px 54px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  }
+  .opt-tile:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+  .opt-tile:active:not(:disabled) { transform: translateY(1px); }
+  .opt-tile.c0 { background: #1d4ed8; }
+  .opt-tile.c1 { background: #0f766e; }
+  .opt-tile.c2 { background: #b45309; }
+  .opt-tile.c3 { background: #6d28d9; }
+  .opt-tile .opt-key {
+    position: absolute;
+    left: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .opt-tile.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(238, 178, 27, 0.45);
+  }
+  .opt-tile.correct-reveal { background: #059669 !important; border-color: #a7f3d0 !important; }
+  .opt-tile.wrong-reveal { background: #be123c !important; border-color: #fecdd3 !important; opacity: 0.9; }
+  .opt-tile.dimmed { opacity: 0.45; }
+
+  /* Reorder list */
+  .reorder-list { display: flex; flex-direction: column; gap: 8px; }
+  .reorder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-weight: 600;
+  }
+  .reorder-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .feedback-banner {
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .feedback-banner.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+  .feedback-banner.bad { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+
+  .q-stage-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Exam Sidebar Navigator */
+  .exam-nav-card {
+    background: rgba(255, 255, 255, 0.98);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .nav-dot {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #f8fafc;
+    color: #334155;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-dot.answered { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .nav-dot.current { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .nav-dot.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* Studio (Test Builder) */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .q-list-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .q-mini-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .q-mini-item.active {
+    background: #f0f9ff;
+    border-color: var(--navy);
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .studio-editor {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Tables & Reports */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .kpi-val { font-family: var(--mono); font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th {
+    background: #f8fafc;
+    padding: 11px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 11px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  tr:hover td { background: #f8fafc; }
+
+  /* Results Screen */
+  .result-hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .score-circle {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    border: 6px solid var(--gold);
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .score-circle .pct { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1; }
+  .score-circle .lbl { font-size: 11px; color: #fde68a; text-transform: uppercase; margin-top: 3px; }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(13, 34, 53, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 540px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal.wide { max-width: 780px; }
+  .modal-head {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--navy); }
+  .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--gold);
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid, .player-workspace, .studio-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .hero-crest-box { display: none; }
+  }
+  @media (max-width: 680px) {
+    .nav-pills { display: none; }
+    .options-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .no-print { display: none !important; }
+    body { background: #ffffff; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap" id="logoHomeBtn" title="BRIGHT Technical and Vocational Institute">
+      <div id="headerLogoSlot"></div>
+      <div class="brand-text">
+        <span class="brand-title">BRIGHT Assessment</span>
+        <span class="brand-sub">B.T.V.I Online Testing Platform</span>
+      </div>
+    </div>
+
+    <nav class="nav-pills" id="mainNav">
+      <button type="button" class="nav-pill active" data-view="explore">Explore Tests</button>
+      <button type="button" class="nav-pill" data-view="studio">Test Builder</button>
+      <button type="button" class="nav-pill" data-view="reports">Host &amp; Reports</button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="headerJoinBtn">Join with Code</button>
+      <button type="button" class="btn btn-gold btn-sm" id="headerCreateBtn">+ Create Test</button>
+    </div>
+  </div>
+</header>
+
+<!-- VIEW 1: EXPLORE & STUDENT JOIN -->
+<main id="view-explore" class="page-wrap">
+  <section class="hero-grid">
+    <div class="hero-banner">
+      <div>
+        <div class="hero-badge">B.T.V.I Digital Examination Hub</div>
+        <h1>Interactive Online Testing for Bright Technical &amp; Vocational Institute</h1>
+        <p>Run locked-in Formal Exams or engaging Wayground-style Live Practice quizzes across Pharmacy, Nursing, Engineering, Forensics, Legal Admin, and CEFR English.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-gold btn-lg" id="heroNewQuizBtn">+ Create New Test</button>
+          <button type="button" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" id="heroReportsBtn">View Host &amp; Reports</button>
+        </div>
+      </div>
+      <div class="hero-crest-box" id="heroLogoSlot"></div>
+    </div>
+
+    <div class="join-card">
+      <div>
+        <h2>Student Exam Entry</h2>
+        <p>Enter the 6-digit test code provided by your lecturer to begin your online assessment.</p>
+      </div>
+      <form id="quickJoinForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="code-entry-row">
+          <input type="text" id="joinCodeInput" maxlength="8" placeholder="482910" aria-label="Enter test code">
+          <button type="submit" class="btn btn-navy">Join</button>
+        </div>
+        <div class="quick-codes">
+          <span>Demo codes:</span>
+          <button type="button" class="code-chip" data-code="482910">482910 (Pharmacy)</button>
+          <button type="button" class="code-chip" data-code="319504">319504 (Nursing)</button>
+          <button type="button" class="code-chip" data-code="750218">750218 (English)</button>
+        </div>
+      </form>
+      <div style="font-size:12px;color:#64748b;border-top:1px solid #f1f5f9;padding-top:10px;">
+        Supports Multiple Choice, Multi-Select, True/False, Fill-in-Blank, Reorder, and Open-Ended questions.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+        <h2>Assessment Library</h2>
+        <div class="filter-pills" id="deptFilterPills"></div>
+      </div>
+      <div style="width:260px;max-width:100%;">
+        <input type="search" id="librarySearch" placeholder="Search quizzes or codes...">
+      </div>
+    </div>
+    <div class="quiz-grid" id="quizGrid"></div>
+  </section>
+</main>
+
+<!-- VIEW 2: TEST BUILDER STUDIO -->
+<main id="view-studio" class="page-wrap hidden">
+  <div class="section-head">
+    <div>
+      <h2 style="margin:0;">B.T.V.I Test Builder Studio</h2>
+      <div style="font-size:13px;color:var(--muted);">Build multi-format online exams and save directly to your assessment library.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-outline" id="studioBulkBtn">Bulk Import Text</button>
+      <button type="button" class="btn btn-outline" id="studioPreviewBtn">Test As Student</button>
+      <button type="button" class="btn btn-navy" id="studioSaveBtn">Save Assessment</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:18px 20px;margin-bottom:20px;">
+    <div style="display:grid;grid-template-columns:2fr 1.2fr 0.8fr 0.8fr 0.8fr;gap:12px;">
+      <div>
+        <label class="field-label" for="stTitle">Assessment Title</label>
+        <input type="text" id="stTitle">
+      </div>
+      <div>
+        <label class="field-label" for="stDept">Department / Subject</label>
+        <select id="stDept"></select>
+      </div>
+      <div>
+        <label class="field-label" for="stCode">Join Code</label>
+        <input type="text" id="stCode" class="mono">
+      </div>
+      <div>
+        <label class="field-label" for="stPass">Pass Mark (%)</label>
+        <input type="number" id="stPass" min="1" max="100" class="mono">
+      </div>
+      <div>
+        <label class="field-label" for="stExamMins">Exam Time (min)</label>
+        <input type="number" id="stExamMins" min="1" max="180" class="mono">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:13px;">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="stShuffleQ" style="width:auto;"> Shuffle Questions</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="stShuffleO" style="width:auto;"> Shuffle Options</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="stShowExplain" style="width:auto;"> Show Explanations in Review</label>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:var(--muted);">Switch Quiz:</span>
+        <select id="studioQuizPicker" style="width:auto;min-width:220px;padding:6px 10px;font-size:13px;"></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <div class="q-list-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:13px;color:var(--navy);" id="studioQCount">Questions (0)</strong>
+        <button type="button" class="btn btn-gold btn-sm" id="addQuestionBtn">+ Add Question</button>
+      </div>
+      <div id="studioQList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="studio-editor" id="studioEditor"></div>
+  </div>
+</main>
+
+<!-- VIEW 3: HOST & REPORTS -->
+<main id="view-reports" class="page-wrap hidden">
+  <div class="section-head">
+    <div>
+      <h2 style="margin:0;">Live Host &amp; Assessment Reports</h2>
+      <div style="font-size:13px;color:var(--muted);">Monitor student submissions, inspect question accuracy, and export results to Excel.</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <select id="reportQuizFilter" style="width:auto;min-width:220px;padding:7px 10px;font-size:13px;"></select>
+      <button type="button" class="btn btn-navy btn-sm" id="exportReportCsvBtn">Export CSV (Excel)</button>
+      <button type="button" class="btn btn-outline btn-sm" id="backupJsonBtn">Backup JSON</button>
+      <input type="file" id="restoreJsonInput" accept=".json,application/json" class="hidden">
+      <button type="button" class="btn btn-outline btn-sm" id="restoreJsonBtn">Restore JSON</button>
+      <button type="button" class="btn btn-danger-soft btn-sm" id="clearReportsBtn">Clear Reports</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="reportsKpis"></div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div style="padding:15px 18px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <strong style="font-size:15px;color:var(--navy);">Student Submissions</strong>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px;">Updates automatically across browser tabs</span>
+      </div>
+      <input type="search" id="reportSearch" placeholder="Search student name or ID..." style="width:230px;padding:6px 10px;font-size:12px;">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>ID</th>
+            <th>Department</th>
+            <th>Assessment</th>
+            <th>Mode</th>
+            <th>Score</th>
+            <th>Accuracy</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" id="questionAnalyticsCard">
+    <div style="padding:15px 18px;border-bottom:1px solid var(--border);">
+      <strong style="font-size:15px;color:var(--navy);">Question-Level Accuracy Breakdown</strong>
+      <span style="font-size:12px;color:var(--muted);margin-left:8px;">Select a specific assessment above to view item analysis</span>
+    </div>
+    <div id="questionAnalyticsBody" style="padding:16px 18px;"></div>
+  </div>
+</main>
+
+<!-- VIEW 4: STUDENT TEST PLAYER -->
+<section id="view-player" class="player-shell hidden">
+  <div class="player-inner">
+    <div class="player-topbar">
+      <div class="player-stu-info">
+        <div id="playerLogoSlot" style="background:#fff;border-radius:8px;padding:3px 5px;display:flex;"></div>
+        <div>
+          <div style="font-size:15px;font-weight:700;" id="plQuizTitle">Assessment</div>
+          <div style="font-size:12px;color:#cbd5e1;" id="plStudentMeta">Student</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span class="player-pill" id="plModeBadge">Exam Mode</span>
+        <span class="player-pill gold hidden" id="plStreakPill">Streak: 0</span>
+        <span class="player-pill" id="plTimerPill">00:00</span>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);" id="plExitBtn">Exit</button>
+      </div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="plProgressFill" style="width:0%;"></div></div>
+
+    <div class="player-workspace" id="plWorkspace">
+      <div class="q-stage" id="plStage"></div>
+      <aside class="exam-nav-card" id="plExamSidebar">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14px;color:var(--navy);">Question Navigator</strong>
+          <span class="mono" style="font-size:12px;color:var(--muted);" id="plAnsweredCount">0/0</span>
+        </div>
+        <div class="nav-grid" id="plNavGrid"></div>
+        <div style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border);padding-top:10px;">
+          <span><strong style="color:var(--navy);">Dark Blue:</strong> Answered</span>
+          <span><strong style="color:var(--gold-hover);">Gold Dot:</strong> Flagged for review</span>
+        </div>
+        <button type="button" class="btn btn-gold" id="plSidebarSubmitBtn">Review &amp; Submit</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 5: POST-TEST RESULTS -->
+<main id="view-results" class="page-wrap hidden"></main>
+
+<div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle">Dialog</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toastEl" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Exact vector recreation of BRIGHT Technical and Vocational Institute (B.T.V.I 2022) shield logo
+  function getBtviLogoSvg(heightPx) {
+    var w = Math.round(heightPx * 0.85);
+    return (
+      '<svg width="' + w + '" height="' + heightPx + '" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BRIGHT Technical and Vocational Institute Logo">' +
+        // Shield outer border & white fill
+        '<path d="M110 47 L195 65 L195 132 C195 188 158 228 110 249 C62 228 25 188 25 132 L25 65 Z" fill="#ffffff" stroke="#14324c" stroke-width="11" stroke-linejoin="round"/>' +
+        // White gap mask behind crown
+        '<rect x="78" y="34" width="64" height="22" rx="4" fill="#ffffff"/>' +
+        // Crown dots
+        '<circle cx="79" cy="18" r="7" fill="#eeb21b"/>' +
+        '<circle cx="110" cy="14" r="7" fill="#eeb21b"/>' +
+        '<circle cx="141" cy="18" r="7" fill="#eeb21b"/>' +
+        // Crown body
+        '<path d="M81 51 C96 47 124 47 139 51 L141 31 L126 40 L110 26 L94 40 L79 31 Z" fill="none" stroke="#eeb21b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+        // Sun rays
+        '<g stroke="#eeb21b" stroke-width="2.4" stroke-linecap="round">' +
+          '<line x1="110" y1="67" x2="110" y2="79"/>' +
+          '<line x1="99" y1="68" x2="102" y2="80"/>' +
+          '<line x1="121" y1="68" x2="118" y2="80"/>' +
+          '<line x1="88" y1="72" x2="94" y2="82"/>' +
+          '<line x1="132" y1="72" x2="126" y2="82"/>' +
+          '<line x1="78" y1="79" x2="87" y2="87"/>' +
+          '<line x1="142" y1="79" x2="133" y2="87"/>' +
+          '<line x1="70" y1="88" x2="82" y2="93"/>' +
+          '<line x1="150" y1="88" x2="138" y2="93"/>' +
+          '<line x1="65" y1="98" x2="78" y2="100"/>' +
+          '<line x1="155" y1="98" x2="142" y2="100"/>' +
+        '</g>' +
+        // Rising sun semicircle
+        '<path d="M85 103 A25 25 0 0 1 135 103" fill="none" stroke="#eeb21b" stroke-width="3.5" stroke-linecap="round"/>' +
+        // Open book pages (navy + gold)
+        '<path d="M110 124 C95 113 74 111 58 115 L66 105 C81 103 97 107 110 120 Z" fill="#14324c"/>' +
+        '<path d="M110 124 C125 113 146 111 162 115 L154 105 C139 103 123 107 110 120 Z" fill="#14324c"/>' +
+        '<path d="M110 125 C94 116 71 116 54 121 L60 114 C77 111 96 113 110 123 Z" fill="#eeb21b"/>' +
+        '<path d="M110 125 C126 116 149 116 166 121 L160 114 C143 111 124 113 110 123 Z" fill="#eeb21b"/>' +
+        '<path d="M110 126 C92 120 71 120 53 124" fill="none" stroke="#14324c" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M110 126 C128 120 149 120 167 124" fill="none" stroke="#14324c" stroke-width="2" stroke-linecap="round"/>' +
+        // BRIGHT text
+        '<text x="110" y="159" text-anchor="middle" fill="#14324c" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="35" letter-spacing="1">BRIGHT</text>' +
+        '<line x1="44" y1="164" x2="176" y2="164" stroke="#14324c" stroke-width="1.3"/>' +
+        '<text x="110" y="175" text-anchor="middle" fill="#14324c" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.1" letter-spacing="0.25">TECHNICAL AND VOCATIONAL INSTITUTE</text>' +
+        // B.T.V.I 2022
+        '<text x="110" y="207" text-anchor="middle" fill="#14324c" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16" letter-spacing="0.6">B.T.V.I</text>' +
+        '<text x="110" y="224" text-anchor="middle" fill="#14324c" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13">2022</text>' +
+      '</svg>'
+    );
+  }
+
+  var DEPARTMENTS = [
+    "Pharmacy",
+    "Nursing",
+    "Mechanic & MLT",
+    "Forensic & Interior",
+    "Legal Admin & Graphic",
+    "English (A1-C1)"
+  ];
+
+  var DEFAULT_QUIZZES = [
+    {
+      id: "btvi-pharma-01",
+      title: "Pharmacy Fundamentals & Safe Dispensing",
+      department: "Pharmacy",
+      code: "482910",
+      description: "Core assessment on dosage forms, prescription abbreviations, cold-chain storage, and dispensing verification.",
+      passMark: 60,
+      examMinutes: 12,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "pq1", type: "mcq", points: 2, timer: 45,
+          prompt: "What does the Latin prescription abbreviation 'b.i.d.' (bis in die) instruct the patient to do?",
+          options: ["Take once daily at bedtime", "Take twice daily", "Take three times daily after meals", "Take only when needed for pain"],
+          correct: 1,
+          explanation: "b.i.d. stands for 'bis in die', meaning twice a day (usually every 12 hours)."
+        },
+        {
+          id: "pq2", type: "multi", points: 2, timer: 60,
+          prompt: "Select ALL items that must be checked before handing a dispensed medication to a patient:",
+          options: ["Patient full name", "Drug name and strength", "Expiration date", "Pharmacy wall color"],
+          correct: [0, 1, 2],
+          explanation: "Verification always checks the right patient, right drug/strength, right dose, and valid expiration date."
+        },
+        {
+          id: "pq3", type: "tf", points: 1, timer: 30,
+          prompt: "True or False: Standard insulin vials in unopened stock should be stored in the refrigerator between 2°C and 8°C (never frozen).",
+          options: ["True", "False"],
+          correct: 0,
+          explanation: "Unopened insulin requires 2°C–8°C refrigeration; freezing destroys the protein structure."
+        },
+        {
+          id: "pq4", type: "blank", points: 2, timer: 45,
+          prompt: "A liquid mixture in which solid drug particles do not dissolve completely and must be shaken before use is called a ________.",
+          acceptedAnswers: ["suspension", "oral suspension"],
+          explanation: "Suspensions contain undissolved particles that settle on standing, requiring 'Shake well before use'."
+        },
+        {
+          id: "pq5", type: "reorder", points: 3, timer: 60,
+          prompt: "Arrange the pharmacy dispensing workflow steps in the correct chronological order (top to bottom):",
+          items: [
+            "Receive and verify prescription authenticity & patient identity",
+            "Check dosage, interactions, and stock expiration date",
+            "Prepare, package, and affix clear Arabic/Kurdish/English label",
+            "Counsel the patient on usage, duration, and side effects"
+          ],
+          explanation: "Safe dispensing moves from verification -> clinical/stock check -> labeling -> patient counseling."
+        },
+        {
+          id: "pq6", type: "mcq", points: 2, timer: 45,
+          prompt: "Which route of administration delivers a drug fastest into systemic circulation?",
+          options: ["Oral tablet", "Subcutaneous injection", "Intravenous (IV) injection", "Topical ointment"],
+          correct: 2,
+          explanation: "IV injection delivers medication directly into the bloodstream with 100% bioavailability."
+        }
+      ]
+    },
+    {
+      id: "btvi-nursing-01",
+      title: "Nursing Care, Vital Signs & Infection Control",
+      department: "Nursing",
+      code: "319504",
+      description: "Clinical readiness check covering normal vital ranges, PPE sequence, and sterile bedside practice.",
+      passMark: 65,
+      examMinutes: 10,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "nq1", type: "mcq", points: 2, timer: 45,
+          prompt: "What is the normal resting heart rate range for a healthy adult?",
+          options: ["30–50 beats/min", "60–100 beats/min", "110–140 beats/min", "140–170 beats/min"],
+          correct: 1,
+          explanation: "Normal adult resting pulse is 60–100 bpm. Below 60 is bradycardia; above 100 is tachycardia."
+        },
+        {
+          id: "nq2", type: "tf", points: 1, timer: 30,
+          prompt: "True or False: Wearing sterile gloves removes the need to perform hand hygiene before and after patient contact.",
+          options: ["True", "False"],
+          correct: 1,
+          explanation: "Gloves are never a substitute for hand hygiene; hands must be washed/sanitized before donning and after removing gloves."
+        },
+        {
+          id: "nq3", type: "reorder", points: 3, timer: 60,
+          prompt: "Order the standard sequence for DONNING (putting on) Personal Protective Equipment (PPE):",
+          items: [
+            "Perform hand hygiene",
+            "Put on isolation gown",
+            "Put on mask or respirator",
+            "Put on goggles/face shield and finally gloves"
+          ],
+          explanation: "Standard donning order: Hand hygiene -> Gown -> Mask -> Eye protection -> Gloves."
+        },
+        {
+          id: "nq4", type: "blank", points: 2, timer: 45,
+          prompt: "The medical term for abnormally high blood pressure is ________.",
+          acceptedAnswers: ["hypertension"],
+          explanation: "Hypertension refers to persistently elevated arterial blood pressure."
+        },
+        {
+          id: "nq5", type: "multi", points: 2, timer: 45,
+          prompt: "Which of the following are considered the core vital signs? (Select all that apply)",
+          options: ["Body temperature", "Pulse rate", "Blood pressure", "Hair color"],
+          correct: [0, 1, 2],
+          explanation: "Temperature, pulse, respiration rate, and blood pressure (plus SpO2/pain) are core vital signs."
+        }
+      ]
+    },
+    {
+      id: "btvi-english-cefr",
+      title: "BTVI English Assessment (A1 to C1)",
+      department: "English (A1-C1)",
+      code: "750218",
+      description: "Progressive CEFR placement test covering grammar, workplace vocabulary, and academic reading from A1 to C1.",
+      passMark: 60,
+      examMinutes: 15,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "eq1", type: "mcq", points: 1, timer: 30,
+          prompt: "[A1] My sister ______ in a laboratory at Bright Institute.",
+          options: ["work", "works", "working", "are work"],
+          correct: 1,
+          explanation: "Third-person singular subject ('My sister') takes '-s' in the present simple: 'works'."
+        },
+        {
+          id: "eq2", type: "mcq", points: 1, timer: 35,
+          prompt: "[A2] Yesterday, our class ______ a local pharmacy to observe how prescriptions are checked.",
+          options: ["visits", "visited", "visiting", "will visited"],
+          correct: 1,
+          explanation: "'Yesterday' indicates a finished past action, requiring past simple 'visited'."
+        },
+        {
+          id: "eq3", type: "blank", points: 2, timer: 45,
+          prompt: "[B1] Complete the conditional sentence: If a technician ignores safety rules, accidents ______ happen easily.",
+          acceptedAnswers: ["can", "will", "might", "could"],
+          explanation: "First conditional uses 'will / can / might' in the result clause."
+        },
+        {
+          id: "eq4", type: "mcq", points: 2, timer: 45,
+          prompt: "[B2] Despite ______ tight deadlines, the design team delivered the project ahead of schedule.",
+          options: ["facing", "faced", "to face", "they facing"],
+          correct: 0,
+          explanation: "The preposition 'Despite' is followed by a noun phrase or gerund ('-ing' form: 'facing')."
+        },
+        {
+          id: "eq5", type: "mcq", points: 2, timer: 50,
+          prompt: "[C1] Rarely ______ such thorough documentation in an entry-level technical report.",
+          options: ["we see", "have we seen", "we have seen", "did we saw"],
+          correct: 1,
+          explanation: "Negative/restrictive adverbs at the start of a sentence ('Rarely') trigger subject-auxiliary inversion: 'have we seen'."
+        },
+        {
+          id: "eq6", type: "open", points: 2, timer: 90,
+          prompt: "[B1–C1 Writing] In 2–3 sentences, explain why clear English communication is important in your vocational field.",
+          explanation: "Lecturer-reviewed response assessing clarity, vocabulary, and grammar."
+        }
+      ]
+    },
+    {
+      id: "btvi-mech-mlt",
+      title: "Mechanic & MLT Workshop & Lab Safety",
+      department: "Mechanic & MLT",
+      code: "624890",
+      description: "Covers PPE, centrifuge balancing, electrical lockout, and precision measurement instruments.",
+      passMark: 60,
+      examMinutes: 10,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "mq1", type: "tf", points: 1, timer: 30,
+          prompt: "True or False: Tubes placed inside a laboratory centrifuge must always be balanced in equal weight opposite each other.",
+          options: ["True", "False"],
+          correct: 0,
+          explanation: "An unbalanced centrifuge causes severe vibration, rotor damage, and sample breakage/aerosols."
+        },
+        {
+          id: "mq2", type: "mcq", points: 2, timer: 40,
+          prompt: "Which tool measures external, internal, and depth dimensions with high mechanical precision?",
+          options: ["Torque wrench", "Vernier caliper", "Ball-peen hammer", "Pipe cutter"],
+          correct: 1,
+          explanation: "A Vernier caliper accurately measures outside diameter, inside diameter, and depth."
+        },
+        {
+          id: "mq3", type: "multi", points: 2, timer: 45,
+          prompt: "Select ALL safety practices required before servicing energized workshop machinery:",
+          options: ["Lockout / Tagout power supply", "Verify zero energy state", "Wear safety glasses", "Leave machine running to test faster"],
+          correct: [0, 1, 2],
+          explanation: "Lockout/Tagout (LOTO), zero-energy verification, and eye protection prevent accidental startup injuries."
+        },
+        {
+          id: "mq4", type: "blank", points: 2, timer: 40,
+          prompt: "The SI unit of electrical resistance is the ________.",
+          acceptedAnswers: ["ohm", "ohms"],
+          explanation: "Electrical resistance is measured in Ohms (Ω)."
+        }
+      ]
+    },
+    {
+      id: "btvi-legal-graphic",
+      title: "Legal Admin, Forensics & Design Principles",
+      department: "Legal Admin & Graphic",
+      code: "903412",
+      description: "Cross-disciplinary test on chain of custody, official confidentiality, typography, and layout hierarchy.",
+      passMark: 60,
+      examMinutes: 10,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "lq1", type: "mcq", points: 2, timer: 40,
+          prompt: "In forensic science and legal administration, what does 'Chain of Custody' guarantee?",
+          options: [
+            "Only senior lawyers can open files",
+            "Continuous documented tracking of evidence from collection to court",
+            "Automatic deletion of old digital records",
+            "Color coding of office stationery"
+          ],
+          correct: 1,
+          explanation: "Chain of custody logs every person who handled evidence, proving it was not tampered with."
+        },
+        {
+          id: "lq2", type: "mcq", points: 2, timer: 40,
+          prompt: "In graphic design, which color model is standard for physical CMYK offset printing?",
+          options: ["RGB", "CMYK", "HSL", "HEX"],
+          correct: 1,
+          explanation: "CMYK (Cyan, Magenta, Yellow, Key/Black) is subtractive and used for print; RGB is additive for screens."
+        },
+        {
+          id: "lq3", type: "tf", points: 1, timer: 30,
+          prompt: "True or False: Administrative staff may discuss confidential client case details on social media as long as they omit the surname.",
+          options: ["True", "False"],
+          correct: 1,
+          explanation: "Client confidentiality prohibits sharing any identifying or sensitive case details outside authorized channels."
+        },
+        {
+          id: "lq4", type: "blank", points: 2, timer: 40,
+          prompt: "Vector graphics (such as SVG or AI files) can be scaled infinitely without losing sharpness because they are built on mathematical ________.",
+          acceptedAnswers: ["paths", "equations", "vectors", "curves"],
+          explanation: "Vector graphics use mathematical paths/curves rather than fixed pixel grids."
+        }
+      ]
+    }
+  ];
+
+  var KEYS = {
+    quizzes: "btvi_wg_quizzes_v1",
+    attempts: "btvi_wg_attempts_v1"
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function escapeHtml(val) {
+    return String(val === null || val === undefined ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function formatSec(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    return isNaN(d.getTime()) ? "" : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function csvEscape(v) {
+    var s = v === null || v === undefined ? "" : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // App State
+  var quizzes = loadJson(KEYS.quizzes, null);
+  if (!Array.isArray(quizzes) || !quizzes.length) {
+    quizzes = deepClone(DEFAULT_QUIZZES);
+    saveJson(KEYS.quizzes, quizzes);
+  }
+  var attempts = loadJson(KEYS.attempts, []);
+  if (!Array.isArray(attempts)) attempts = [];
+
+  var currentView = "explore";
+  var activeDeptFilter = "All";
+  var librarySearch = "";
+  var studioQuizId = quizzes[0].id;
+  var studioSelectedQIdx = 0;
+  var reportQuizFilter = "all";
+  var reportSearch = "";
+  var toastTimer = null;
+
+  // Player session state
+  var session = null;
+  var playerTickTimer = null;
+
+  // Cross-tab live sync
+  var liveChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("btvi_wayground_sync") : null;
+  if (liveChannel) {
+    liveChannel.onmessage = function (ev) {
+      if (ev.data && ev.data.type === "attempt_saved") {
+        attempts = loadJson(KEYS.attempts, []);
+        if (currentView === "reports") renderReports();
+        showToast("New submission received: " + ev.data.studentName);
+      }
+    };
+  }
+
+  function showToast(msg) {
+    var t = el("toastEl");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 3000);
+  }
+
+  function switchView(view) {
+    currentView = view;
+    ["explore", "studio", "reports", "player", "results"].forEach(function (v) {
+      el("view-" + v).classList.toggle("hidden", v !== view);
+    });
+    var navBtns = el("mainNav").querySelectorAll(".nav-pill");
+    navBtns.forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-view") === view);
+    });
+    if (view !== "player" && playerTickTimer) {
+      clearInterval(playerTickTimer);
+      playerTickTimer = null;
+    }
+    if (view === "explore") renderExplore();
+    if (view === "studio") renderStudio();
+    if (view === "reports") renderReports();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getQuizById(id) {
+    for (var i = 0; i < quizzes.length; i++) {
+      if (quizzes[i].id === id) return quizzes[i];
+    }
+    return quizzes[0];
+  }
+
+  function getQuizByCode(code) {
+    var c = String(code || "").trim().toUpperCase();
+    for (var i = 0; i < quizzes.length; i++) {
+      if (String(quizzes[i].code || "").trim().toUpperCase() === c) return quizzes[i];
+    }
+    return null;
+  }
+
+  // ---------- EXPLORE VIEW ----------
+  function renderExplore() {
+    var pills = el("deptFilterPills");
+    var allDepts = ["All"].concat(DEPARTMENTS);
+    pills.innerHTML = "";
+    allDepts.forEach(function (d) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-pill" + (d === activeDeptFilter ? " active" : "");
+      btn.textContent = d;
+      btn.addEventListener("click", function () {
+        activeDeptFilter = d;
+        renderExplore();
+      });
+      pills.appendChild(btn);
+    });
+
+    var q = librarySearch.trim().toLowerCase();
+    var filtered = quizzes.filter(function (item) {
+      if (activeDeptFilter !== "All" && item.department !== activeDeptFilter) return false;
+      if (!q) return true;
+      return item.title.toLowerCase().indexOf(q) !== -1 ||
+        item.department.toLowerCase().indexOf(q) !== -1 ||
+        String(item.code).toLowerCase().indexOf(q) !== -1;
+    });
+
+    var grid = el("quizGrid");
+    grid.innerHTML = "";
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="card" style="grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);">No assessments match your filter. Click <strong>+ Create Test</strong> to add one.</div>';
+      return;
+    }
+
+    filtered.forEach(function (qz) {
+      var totalPts = qz.questions.reduce(function (acc, item) { return acc + (Number(item.points) || 1); }, 0);
+      var subCount = attempts.filter(function (a) { return a.quizId === qz.id; }).length;
+      var card = document.createElement("article");
+      card.className = "quiz-card";
+      card.innerHTML =
+        '<div class="quiz-card-top"></div>' +
+        '<div class="quiz-card-body">' +
+          '<div class="quiz-tags">' +
+            '<span class="dept-badge">' + escapeHtml(qz.department) + '</span>' +
+            '<span class="code-badge">CODE: ' + escapeHtml(qz.code) + '</span>' +
+          '</div>' +
+          '<h3 class="quiz-title">' + escapeHtml(qz.title) + '</h3>' +
+          '<p class="quiz-desc">' + escapeHtml(qz.description || "BTVI online assessment.") + '</p>' +
+          '<div class="quiz-meta">' +
+            '<span>' + qz.questions.length + ' Qs</span>' +
+            '<span>' + totalPts + ' pts</span>' +
+            '<span>' + (qz.examMinutes || 10) + ' min</span>' +
+            '<span>' + subCount + ' attempts</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="quiz-card-foot">' +
+          '<button type="button" class="btn btn-navy btn-sm start-btn">Start Test</button>' +
+          '<button type="button" class="btn btn-outline btn-sm edit-btn">Edit</button>' +
+          '<button type="button" class="btn btn-soft btn-sm preview-btn">Questions</button>' +
+        '</div>';
+
+      card.querySelector(".start-btn").addEventListener("click", function () { openLaunchModal(qz); });
+      card.querySelector(".edit-btn").addEventListener("click", function () {
+        studioQuizId = qz.id;
+        studioSelectedQIdx = 0;
+        switchView("studio");
+      });
+      card.querySelector(".preview-btn").addEventListener("click", function () { openPreviewQuestionsModal(qz); });
+      grid.appendChild(card);
+    });
+  }
+
+  function openPreviewQuestionsModal(qz) {
+    var box = document.createElement("div");
+    box.style.display = "flex";
+    box.style.flexDirection = "column";
+    box.style.gap = "10px";
+    qz.questions.forEach(function (q, idx) {
+      var item = document.createElement("div");
+      item.style.cssText = "border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:#f8fafc;";
+      var ansPreview = "";
+      if (q.type === "mcq" || q.type === "tf") ansPreview = "Answer: " + (q.options[q.correct] || "");
+      else if (q.type === "multi") ansPreview = "Answers: " + (q.correct || []).map(function (i) { return q.options[i]; }).join(", ");
+      else if (q.type === "blank") ansPreview = "Accepted: " + (q.acceptedAnswers || []).join(" / ");
+      else if (q.type === "reorder") ansPreview = "Correct order: " + (q.items || []).join(" -> ");
+      else ansPreview = "Open-ended response";
+      item.innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:4px;">' +
+          '<span>Q' + (idx + 1) + ' &middot; ' + escapeHtml(q.type.toUpperCase()) + '</span>' +
+          '<span class="mono">' + (q.points || 1) + ' pts &middot; ' + (q.timer || 30) + 's</span>' +
+        '</div>' +
+        '<div style="font-weight:600;font-size:14px;margin-bottom:4px;">' + escapeHtml(q.prompt) + '</div>' +
+        '<div style="font-size:12px;color:var(--emerald);font-weight:600;">' + escapeHtml(ansPreview) + '</div>';
+      box.appendChild(item);
+    });
+    var foot = document.createElement("div");
+    foot.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:6px;";
+    foot.innerHTML = '<button type="button" class="btn btn-outline btn-sm" id="pvClose">Close</button><button type="button" class="btn btn-navy btn-sm" id="pvStart">Launch This Test</button>';
+    foot.querySelector("#pvClose").addEventListener("click", closeModal);
+    foot.querySelector("#pvStart").addEventListener("click", function () { closeModal(); openLaunchModal(qz); });
+    box.appendChild(foot);
+    openModal(qz.title + " (" + qz.questions.length + " Questions)", box, true);
+  }
+
+  // ---------- STUDENT JOIN / LAUNCH MODAL ----------
+  function openLaunchModal(qz) {
+    var form = document.createElement("form");
+    form.style.cssText = "display:flex;flex-direction:column;gap:14px;";
+    form.innerHTML =
+      '<div style="display:flex;align-items:center;gap:14px;background:#f8fafc;border:1px solid var(--border);padding:12px 14px;border-radius:10px;">' +
+        getBtviLogoSvg(58) +
+        '<div>' +
+          '<div style="font-size:11px;font-weight:700;color:var(--muted);">CODE: ' + escapeHtml(qz.code) + ' &middot; ' + escapeHtml(qz.department) + '</div>' +
+          '<div style="font-size:15px;font-weight:800;color:var(--navy);">' + escapeHtml(qz.title) + '</div>' +
+          '<div style="font-size:12px;color:#475569;">' + qz.questions.length + ' questions &middot; Pass mark ' + (qz.passMark || 60) + '%</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;">' +
+        '<div><label class="field-label" for="jnName">Student Full Name</label><input type="text" id="jnName" required placeholder="e.g. Alan Kawa Hussien"></div>' +
+        '<div><label class="field-label" for="jnId">B.T.V.I Student ID</label><input type="text" id="jnId" required class="mono" placeholder="e.g. 202510111"></div>' +
+      '</div>' +
+      '<div><label class="field-label" for="jnDept">Student Department</label>' +
+        '<select id="jnDept">' +
+          DEPARTMENTS.map(function (d) {
+            return '<option value="' + escapeHtml(d) + '"' + (d === qz.department ? ' selected' : '') + '>' + escapeHtml(d) + '</option>';
+          }).join("") +
+        '</select>' +
+      '</div>' +
+      '<div>' +
+        '<label class="field-label">Testing Mode</label>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
+          '<label style="border:2px solid var(--navy);background:#f0f9ff;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;">' +
+            '<input type="radio" name="jnMode" value="exam" checked style="width:auto;margin-top:3px;">' +
+            '<span><strong style="display:block;font-size:13px;color:var(--navy);">Formal Exam Mode</strong><span style="font-size:11px;color:#475569;">Full timer, Question Navigator, Flag &amp; Review before submit.</span></span>' +
+          '</label>' +
+          '<label style="border:2px solid var(--border);background:#ffffff;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:flex-start;">' +
+            '<input type="radio" name="jnMode" value="practice" style="width:auto;margin-top:3px;">' +
+            '<span><strong style="display:block;font-size:13px;color:var(--navy);">Wayground Live Mode</strong><span style="font-size:11px;color:#475569;">Per-question timer, streak counter &amp; instant explanations.</span></span>' +
+          '</label>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">' +
+        '<button type="button" class="btn btn-outline" id="jnCancel">Cancel</button>' +
+        '<button type="submit" class="btn btn-gold btn-lg">Start Assessment &rsaquo;</button>' +
+      '</div>';
+
+    form.querySelector("#jnCancel").addEventListener("click", closeModal);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = form.querySelector("#jnName").value.trim();
+      var sid = form.querySelector("#jnId").value.trim();
+      var dept = form.querySelector("#jnDept").value;
+      var mode = form.querySelector('input[name="jnMode"]:checked').value;
+      if (!name || !sid) return;
+      closeModal();
+      startTestSession(qz, { name: name, id: sid, dept: dept }, mode);
+    });
+    openModal("Join Online Assessment", form);
+    setTimeout(function () { form.querySelector("#jnName").focus(); }, 30);
+  }
+
+  // ---------- TEST PLAYER ENGINE ----------
+  function shuffleArr(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function startTestSession(qz, student, mode) {
+    var qList = deepClone(qz.questions || []);
+    if (!qList.length) {
+      showToast("This assessment has no questions yet.");
+      return;
+    }
+    if (qz.shuffleQuestions) qList = shuffleArr(qList);
+
+    // Build runtime question objects (handling optional option shuffling)
+    var runtimeQs = qList.map(function (q) {
+      if ((q.type === "mcq" || q.type === "multi") && qz.shuffleOptions && Array.isArray(q.options)) {
+        var pairs = q.options.map(function (txt, idx) { return { txt: txt, origIdx: idx }; });
+        pairs = shuffleArr(pairs);
+        q.options = pairs.map(function (p) { return p.txt; });
+        if (q.type === "mcq") {
+          for (var k = 0; k < pairs.length; k++) {
+            if (pairs[k].origIdx === q.correct) { q.correct = k; break; }
+          }
+        } else {
+          var newCorrect = [];
+          pairs.forEach(function (p, newIdx) {
+            if ((q.correct || []).indexOf(p.origIdx) !== -1) newCorrect.push(newIdx);
+          });
+          q.correct = newCorrect;
+        }
+      }
+      if (q.type === "reorder" && Array.isArray(q.items)) {
+        q._correctItems = q.items.slice();
+        q._shuffled = shuffleArr(q.items.map(function (txt, idx) { return { txt: txt, orig: idx }; }));
+      }
+      return q;
+    });
+
+    session = {
+      quiz: qz,
+      questions: runtimeQs,
+      student: student,
+      mode: mode, // "exam" or "practice"
+      idx: 0,
+      answers: {}, // q.id -> answer value
+      flags: {},   // q.id -> boolean
+      checked: {}, // practice mode revealed status
+      streak: 0,
+      bestStreak: 0,
+      startedAtMs: Date.now(),
+      totalSecondsLeft: (qz.examMinutes || 10) * 60,
+      qSecondsLeft: Number(runtimeQs[0].timer) || 30
+    };
+
+    // Pre-populate reorder initial order so untouched items are tracked cleanly
+    runtimeQs.forEach(function (q) {
+      if (q.type === "reorder" && q._shuffled) {
+        session.answers[q.id] = q._shuffled.map(function (x) { return x.orig; });
+      }
+    });
+
+    switchView("player");
+    renderPlayer();
+    startPlayerTimer();
+  }
+
+  function startPlayerTimer() {
+    if (playerTickTimer) clearInterval(playerTickTimer);
+    playerTickTimer = setInterval(function () {
+      if (!session || currentView !== "player") return;
+      if (session.mode === "exam") {
+        session.totalSecondsLeft--;
+        if (session.totalSecondsLeft <= 0) {
+          clearInterval(playerTickTimer);
+          playerTickTimer = null;
+          showToast("Time is up! Submitting your exam.");
+          finishTestSession();
+          return;
+        }
+        el("plTimerPill").textContent = "Time: " + formatSec(session.totalSecondsLeft);
+        el("plTimerPill").className = "player-pill" + (session.totalSecondsLeft <= 60 ? " danger" : "");
+      } else {
+        var q = session.questions[session.idx];
+        if (!session.checked[q.id]) {
+          session.qSecondsLeft--;
+          el("plTimerPill").textContent = Math.max(0, session.qSecondsLeft) + "s";
+          el("plTimerPill").className = "player-pill" + (session.qSecondsLeft <= 5 ? " danger" : "");
+          if (session.qSecondsLeft <= 0) {
+            evaluatePracticeQuestion(q, true);
+          }
+        }
+      }
+    }, 1000);
+  }
+
+  function isQuestionAnswered(q) {
+    var ans = session.answers[q.id];
+    if (q.type === "mcq" || q.type === "tf") return typeof ans === "number";
+    if (q.type === "multi") return Array.isArray(ans) && ans.length > 0;
+    if (q.type === "blank" || q.type === "open") return typeof ans === "string" && ans.trim().length > 0;
+    if (q.type === "reorder") return Array.isArray(ans) && ans.length > 0;
+    return false;
+  }
+
+  function checkQuestionCorrectness(q) {
+    var ans = session.answers[q.id];
+    if (q.type === "mcq" || q.type === "tf") {
+      return ans === q.correct;
+    }
+    if (q.type === "multi") {
+      if (!Array.isArray(ans)) return false;
+      var a = ans.slice().sort().join(",");
+      var b = (q.correct || []).slice().sort().join(",");
+      return a === b;
+    }
+    if (q.type === "blank") {
+      var userStr = String(ans || "").trim().toLowerCase();
+      return (q.acceptedAnswers || []).some(function (acc) {
+        return String(acc).trim().toLowerCase() === userStr;
+      });
+    }
+    if (q.type === "reorder") {
+      if (!Array.isArray(ans)) return false;
+      for (var i = 0; i < (q._correctItems || q.items).length; i++) {
+        if (ans[i] !== i) return false;
+      }
+      return true;
+    }
+    if (q.type === "open") {
+      return null; // pending manual review
+    }
+    return false;
+  }
+
+  function evaluatePracticeQuestion(q, timedOut) {
+    if (session.checked[q.id]) return;
+    session.checked[q.id] = true;
+    var ok = checkQuestionCorrectness(q);
+    if (ok === true) {
+      session.streak++;
+      if (session.streak > session.bestStreak) session.bestStreak = session.streak;
+    } else if (ok === false) {
+      session.streak = 0;
+    }
+    if (timedOut) showToast("Time's up for this question!");
+    renderPlayer();
+  }
+
+  function renderPlayer() {
+    if (!session) return;
+    var qz = session.quiz;
+    var qs = session.questions;
+    var q = qs[session.idx];
+    var isExam = session.mode === "exam";
+    var isRevealed = !isExam && Boolean(session.checked[q.id]);
+
+    el("plQuizTitle").textContent = qz.title;
+    el("plStudentMeta").textContent = session.student.name + " (" + session.student.id + ") \u00b7 " + session.student.dept;
+    el("plModeBadge").textContent = isExam ? "Formal Exam Mode" : "Wayground Practice";
+    el("plStreakPill").classList.toggle("hidden", isExam);
+    el("plStreakPill").textContent = "Streak: " + session.streak;
+
+    if (isExam) {
+      el("plTimerPill").textContent = "Time: " + formatSec(session.totalSecondsLeft);
+    } else {
+      el("plTimerPill").textContent = (isRevealed ? "Done" : session.qSecondsLeft + "s");
+    }
+
+    var pct = Math.round(((session.idx + 1) / qs.length) * 100);
+    el("plProgressFill").style.width = pct + "%";
+
+    el("plWorkspace").className = "player-workspace" + (isExam ? "" : " no-sidebar");
+    el("plExamSidebar").classList.toggle("hidden", !isExam);
+
+    if (isExam) {
+      var ansCnt = 0;
+      var navHtml = "";
+      qs.forEach(function (item, i) {
+        var isAns = isQuestionAnswered(item);
+        if (isAns) ansCnt++;
+        var cls = "nav-dot" + (isAns ? " answered" : "") + (i === session.idx ? " current" : "") + (session.flags[item.id] ? " flagged" : "");
+        navHtml += '<button type="button" class="' + cls + '" data-qidx="' + i + '">' + (i + 1) + '</button>';
+      });
+      el("plAnsweredCount").textContent = ansCnt + "/" + qs.length + " answered";
+      el("plNavGrid").innerHTML = navHtml;
+      el("plNavGrid").querySelectorAll(".nav-dot").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          session.idx = Number(this.getAttribute("data-qidx"));
+          renderPlayer();
+        });
+      });
+    }
+
+    // Build Question Stage
+    var typeNames = {
+      mcq: "Multiple Choice",
+      multi: "Multiple Select (Choose All That Apply)",
+      tf: "True / False",
+      blank: "Fill in the Blank",
+      reorder: "Reorder Sequence",
+      open: "Open-Ended Response"
+    };
+
+    var stage = el("plStage");
+    var bodyHtml = "";
+    var ans = session.answers[q.id];
+
+    if (q.type === "mcq" || q.type === "tf") {
+      bodyHtml += '<div class="options-grid">';
+      (q.options || []).forEach(function (opt, i) {
+        var keyChar = ["A", "B", "C", "D", "E", "F"][i] || String(i + 1);
+        var cls = "opt-tile c" + (i % 4);
+        if (ans === i) cls += " selected";
+        if (isRevealed) {
+          if (i === q.correct) cls += " correct-reveal";
+          else if (ans === i && i !== q.correct) cls += " wrong-reveal";
+          else cls += " dimmed";
+        }
+        bodyHtml += '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (isRevealed ? " disabled" : "") + '><span class="opt-key">' + keyChar + '</span><span>' + escapeHtml(opt) + '</span></button>';
+      });
+      bodyHtml += '</div>';
+    } else if (q.type === "multi") {
+      var selectedArr = Array.isArray(ans) ? ans : [];
+      bodyHtml += '<div class="options-grid">';
+      (q.options || []).forEach(function (opt, i) {
+        var isSel = selectedArr.indexOf(i) !== -1;
+        var cls = "opt-tile c" + (i % 4) + (isSel ? " selected" : "");
+        if (isRevealed) {
+          var isCorr = (q.correct || []).indexOf(i) !== -1;
+          if (isCorr) cls += " correct-reveal";
+          else if (isSel && !isCorr) cls += " wrong-reveal";
+          else cls += " dimmed";
+        }
+        bodyHtml += '<button type="button" class="' + cls + '" data-mopt="' + i + '"' + (isRevealed ? " disabled" : "") + '><span class="opt-key">' + (isSel ? "\u2713" : String(i + 1)) + '</span><span>' + escapeHtml(opt) + '</span></button>';
+      });
+      bodyHtml += '</div>';
+    } else if (q.type === "blank") {
+      bodyHtml += '<div><label class="field-label">Type your answer</label><input type="text" id="plBlankInput" value="' + escapeHtml(ans || "") + '" placeholder="Enter exact word or phrase..." style="font-size:17px;padding:12px 14px;"' + (isRevealed ? " disabled" : "") + '></div>';
+    } else if (q.type === "open") {
+      bodyHtml += '<div><label class="field-label">Write your response</label><textarea id="plOpenInput" rows="4" placeholder="Write clear, complete sentences..." style="font-size:15px;"' + (isRevealed ? " disabled" : "") + '>' + escapeHtml(ans || "") + '</textarea></div>';
+    } else if (q.type === "reorder") {
+      var order = Array.isArray(ans) ? ans : [];
+      var srcItems = q._correctItems || q.items || [];
+      bodyHtml += '<div class="reorder-list">';
+      order.forEach(function (origIdx, pos) {
+        bodyHtml +=
+          '<div class="reorder-item">' +
+            '<div style="display:flex;align-items:center;"><span class="reorder-num">' + (pos + 1) + '</span><span>' + escapeHtml(srcItems[origIdx]) + '</span></div>' +
+            '<div style="display:flex;gap:4px;">' +
+              '<button type="button" class="btn btn-soft btn-sm move-up" data-pos="' + pos + '"' + (pos === 0 || isRevealed ? " disabled" : "") + '>&uarr;</button>' +
+              '<button type="button" class="btn btn-soft btn-sm move-dn" data-pos="' + pos + '"' + (pos === order.length - 1 || isRevealed ? " disabled" : "") + '>&darr;</button>' +
+            '</div>' +
+          '</div>';
+      });
+      bodyHtml += '</div>';
+    }
+
+    // Feedback banner in Practice Mode
+    var feedbackHtml = "";
+    if (isRevealed) {
+      var res = checkQuestionCorrectness(q);
+      if (res === true) {
+        feedbackHtml = '<div class="feedback-banner ok"><strong>\u2713 Correct! (+' + (q.points || 1) + ' pts)</strong><span>' + escapeHtml(q.explanation || "Well done!") + '</span></div>';
+      } else if (res === null) {
+        feedbackHtml = '<div class="feedback-banner ok"><strong>Response Recorded</strong><span>Open-ended responses are reviewed by your lecturer.</span></div>';
+      } else {
+        feedbackHtml = '<div class="feedback-banner bad"><strong>\u2717 Incorrect</strong><span>' + escapeHtml(q.explanation || "Review this concept with your lecturer.") + '</span></div>';
+      }
+    }
+
+    var isLast = session.idx === qs.length - 1;
+    var footLeft = isExam
+      ? '<button type="button" class="btn btn-outline btn-sm" id="plFlagBtn">' + (session.flags[q.id] ? "\u2691 Flagged" : "\u2690 Flag for Review") + '</button>' +
+        '<button type="button" class="btn btn-soft btn-sm" id="plPrevBtn"' + (session.idx === 0 ? " disabled" : "") + '>&lsaquo; Previous</button>'
+      : '<span style="font-size:12px;color:var(--muted);">Tip: Keys 1\u20134 select options</span>';
+
+    var footRight = "";
+    if (isExam) {
+      footRight = isLast
+        ? '<button type="button" class="btn btn-gold" id="plFinishBtn">Review &amp; Submit Exam &rsaquo;</button>'
+        : '<button type="button" class="btn btn-navy" id="plNextBtn">Next Question &rsaquo;</button>';
+    } else {
+      if (!isRevealed) {
+        footRight = '<button type="button" class="btn btn-gold" id="plCheckBtn">Check Answer</button>';
+      } else {
+        footRight = isLast
+          ? '<button type="button" class="btn btn-emerald" id="plFinishBtn">Finish &amp; See Results &rsaquo;</button>'
+          : '<button type="button" class="btn btn-navy" id="plNextPracticeBtn">Next Question &rsaquo;</button>';
+      }
+    }
+
+    stage.innerHTML =
+      '<div class="q-stage-head">' +
+        '<span class="q-type-tag">' + escapeHtml(typeNames[q.type] || "Question") + '</span>' +
+        '<span class="mono" style="font-size:13px;font-weight:700;color:var(--muted);">Question ' + (session.idx + 1) + ' of ' + qs.length + ' &middot; ' + (q.points || 1) + ' pts</span>' +
+      '</div>' +
+      '<h2 class="q-prompt">' + escapeHtml(q.prompt) + '</h2>' +
+      bodyHtml +
+      feedbackHtml +
+      '<div class="q-stage-foot">' +
+        '<div style="display:flex;gap:8px;align-items:center;">' + footLeft + '</div>' +
+        '<div style="display:flex;gap:8px;">' + footRight + '</div>' +
+      '</div>';
+
+    // Wire stage events
+    stage.querySelectorAll("[data-opt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        session.answers[q.id] = Number(this.getAttribute("data-opt"));
+        if (!isExam) {
+          evaluatePracticeQuestion(q, false);
+        } else {
+          renderPlayer();
+        }
+      });
+    });
+
+    stage.querySelectorAll("[data-mopt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(this.getAttribute("data-mopt"));
+        var arr = Array.isArray(session.answers[q.id]) ? session.answers[q.id].slice() : [];
+        var pos = arr.indexOf(idx);
+        if (pos === -1) arr.push(idx);
+        else arr.splice(pos, 1);
+        session.answers[q.id] = arr;
+        renderPlayer();
+      });
+    });
+
+    var blankIn = el("plBlankInput");
+    if (blankIn) {
+      blankIn.addEventListener("input", function () {
+        session.answers[q.id] = this.value;
+      });
+    }
+    var openIn = el("plOpenInput");
+    if (openIn) {
+      openIn.addEventListener("input", function () {
+        session.answers[q.id] = this.value;
+      });
+    }
+
+    stage.querySelectorAll(".move-up").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = Number(this.getAttribute("data-pos"));
+        var arr = session.answers[q.id].slice();
+        var tmp = arr[p - 1]; arr[p - 1] = arr[p]; arr[p] = tmp;
+        session.answers[q.id] = arr;
+        renderPlayer();
+      });
+    });
+    stage.querySelectorAll(".move-dn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = Number(this.getAttribute("data-pos"));
+        var arr = session.answers[q.id].slice();
+        var tmp = arr[p + 1]; arr[p + 1] = arr[p]; arr[p] = tmp;
+        session.answers[q.id] = arr;
+        renderPlayer();
+      });
+    });
+
+    if (el("plFlagBtn")) {
+      el("plFlagBtn").addEventListener("click", function () {
+        session.flags[q.id] = !session.flags[q.id];
+        renderPlayer();
+      });
+    }
+    if (el("plPrevBtn")) {
+      el("plPrevBtn").addEventListener("click", function () {
+        if (session.idx > 0) { session.idx--; renderPlayer(); }
+      });
+    }
+    if (el("plNextBtn")) {
+      el("plNextBtn").addEventListener("click", function () {
+        if (session.idx < qs.length - 1) { session.idx++; renderPlayer(); }
+      });
+    }
+    if (el("plCheckBtn")) {
+      el("plCheckBtn").addEventListener("click", function () {
+        evaluatePracticeQuestion(q, false);
+      });
+    }
+    if (el("plNextPracticeBtn")) {
+      el("plNextPracticeBtn").addEventListener("click", function () {
+        if (session.idx < qs.length - 1) {
+          session.idx++;
+          session.qSecondsLeft = Number(session.questions[session.idx].timer) || 30;
+          renderPlayer();
+        }
+      });
+    }
+    if (el("plFinishBtn")) {
+      el("plFinishBtn").addEventListener("click", function () {
+        if (isExam) openExamSubmitModal();
+        else finishTestSession();
+      });
+    }
+  }
+
+  function openExamSubmitModal() {
+    var qs = session.questions;
+    var unanswered = 0;
+    var flagged = 0;
+    qs.forEach(function (q) {
+      if (!isQuestionAnswered(q)) unanswered++;
+      if (session.flags[q.id]) flagged++;
+    });
+    var box = document.createElement("div");
+    box.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+    box.innerHTML =
+      '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+        '<div style="font-size:14px;margin-bottom:6px;"><strong>Answered:</strong> ' + (qs.length - unanswered) + ' / ' + qs.length + '</div>' +
+        '<div style="font-size:14px;margin-bottom:6px;"><strong>Unanswered:</strong> ' + unanswered + '</div>' +
+        '<div style="font-size:14px;"><strong>Flagged for review:</strong> ' + flagged + '</div>' +
+      '</div>' +
+      (unanswered > 0 ? '<div style="font-size:13px;color:#b45309;font-weight:600;">You still have ' + unanswered + ' unanswered question(s). Are you sure you want to submit?</div>' : '<div style="font-size:13px;color:#059669;font-weight:600;">All questions answered. Ready to submit!</div>') +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">' +
+        '<button type="button" class="btn btn-outline" id="subBack">Return to Exam</button>' +
+        '<button type="button" class="btn btn-gold" id="subConfirm">Submit Final Exam</button>' +
+      '</div>';
+    box.querySelector("#subBack").addEventListener("click", closeModal);
+    box.querySelector("#subConfirm").addEventListener("click", function () {
+      closeModal();
+      finishTestSession();
+    });
+    openModal("Confirm Exam Submission", box);
+  }
+
+  function finishTestSession() {
+    if (playerTickTimer) { clearInterval(playerTickTimer); playerTickTimer = null; }
+    var qs = session.questions;
+    var earned = 0;
+    var autoMax = 0;
+    var totalMax = 0;
+    var correctCount = 0;
+    var hasOpen = false;
+    var breakdown = [];
+
+    qs.forEach(function (q) {
+      var pts = Number(q.points) || 1;
+      totalMax += pts;
+      var ok = checkQuestionCorrectness(q);
+      if (ok === null) {
+        hasOpen = true;
+      } else {
+        autoMax += pts;
+        if (ok) {
+          earned += pts;
+          correctCount++;
+        }
+      }
+      breakdown.push({
+        qId: q.id,
+        type: q.type,
+        prompt: q.prompt,
+        points: pts,
+        answer: session.answers[q.id],
+        isCorrect: ok,
+        explanation: q.explanation || "",
+        correctDisplay: formatCorrectDisplay(q),
+        studentDisplay: formatStudentDisplay(q, session.answers[q.id])
+      });
+    });
+
+    var denom = autoMax > 0 ? autoMax : totalMax;
+    var pct = denom > 0 ? Math.round((earned / denom) * 100) : 0;
+    var passed = pct >= (session.quiz.passMark || 60);
+    var elapsedSec = Math.max(1, Math.round((Date.now() - session.startedAtMs) / 1000));
+
+    var record = {
+      id: "att-" + Date.now().toString(36),
+      quizId: session.quiz.id,
+      quizTitle: session.quiz.title,
+      quizCode: session.quiz.code,
+      studentName: session.student.name,
+      studentId: session.student.id,
+      department: session.student.dept,
+      mode: session.mode,
+      earnedPoints: earned,
+      maxPoints: denom,
+      totalQuizPoints: totalMax,
+      percent: pct,
+      passed: passed,
+      hasOpenPending: hasOpen,
+      correctCount: correctCount,
+      totalQuestions: qs.length,
+      bestStreak: session.bestStreak,
+      durationSec: elapsedSec,
+      submittedAt: new Date().toISOString(),
+      breakdown: breakdown
+    };
+
+    attempts.unshift(record);
+    saveJson(KEYS.attempts, attempts);
+    if (liveChannel) {
+      try { liveChannel.postMessage({ type: "attempt_saved", studentName: record.studentName }); } catch (e) {}
+    }
+
+    renderResults(record);
+    switchView("results");
+    session = null;
+  }
+
+  function formatCorrectDisplay(q) {
+    if (q.type === "mcq" || q.type === "tf") return q.options[q.correct] || "";
+    if (q.type === "multi") return (q.correct || []).map(function (i) { return q.options[i]; }).join(", ");
+    if (q.type === "blank") return (q.acceptedAnswers || []).join(" / ");
+    if (q.type === "reorder") return (q._correctItems || q.items || []).join(" -> ");
+    return "Manual lecturer review";
+  }
+
+  function formatStudentDisplay(q, ans) {
+    if (ans === undefined || ans === null || ans === "") return "(No answer)";
+    if (q.type === "mcq" || q.type === "tf") return q.options[ans] || "(No answer)";
+    if (q.type === "multi") return ans.length ? ans.map(function (i) { return q.options[i]; }).join(", ") : "(None selected)";
+    if (q.type === "reorder") {
+      var src = q._correctItems || q.items || [];
+      return ans.map(function (i) { return src[i]; }).join(" -> ");
+    }
+    return String(ans);
+  }
+
+  function renderResults(rec) {
+    var wrap = el("view-results");
+    var reviewRows = rec.breakdown.map(function (item, idx) {
+      var badge = item.isCorrect === true
+        ? '<span style="color:#059669;font-weight:700;">\u2713 Correct (+' + item.points + ')</span>'
+        : item.isCorrect === null
+          ? '<span style="color:#b45309;font-weight:700;">Pending Review</span>'
+          : '<span style="color:#e11d48;font-weight:700;">\u2717 Incorrect (0/' + item.points + ')</span>';
+      return (
+        '<div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff;">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:12px;">' +
+            '<strong style="color:var(--navy);">Question ' + (idx + 1) + '</strong>' +
+            badge +
+          '</div>' +
+          '<div style="font-weight:700;font-size:15px;margin-bottom:8px;">' + escapeHtml(item.prompt) + '</div>' +
+          '<div style="font-size:13px;color:#334155;"><strong>Your answer:</strong> ' + escapeHtml(item.studentDisplay) + '</div>' +
+          (item.isCorrect !== true ? '<div style="font-size:13px;color:#059669;margin-top:3px;"><strong>Correct answer:</strong> ' + escapeHtml(item.correctDisplay) + '</div>' : '') +
+          (item.explanation ? '<div style="font-size:12px;color:#64748b;margin-top:6px;background:#f8fafc;padding:8px 10px;border-radius:6px;">' + escapeHtml(item.explanation) + '</div>' : '') +
+        '</div>'
+      );
+    }).join("");
+
+    wrap.innerHTML =
+      '<div class="result-hero">' +
+        '<div style="display:flex;align-items:center;gap:18px;">' +
+          '<div style="background:#fff;border-radius:12px;padding:8px 10px;">' + getBtviLogoSvg(74) + '</div>' +
+          '<div>' +
+            '<div style="font-size:12px;color:#fde68a;font-weight:700;text-transform:uppercase;">Official Assessment Result</div>' +
+            '<h1 style="margin:4px 0;font-size:23px;">' + escapeHtml(rec.quizTitle) + '</h1>' +
+            '<div style="font-size:14px;color:#cbd5e1;">' + escapeHtml(rec.studentName) + ' &middot; ID: ' + escapeHtml(rec.studentId) + ' &middot; ' + escapeHtml(rec.department) + '</div>' +
+            '<div style="font-size:12px;color:#94a3b8;margin-top:4px;">Time: ' + formatSec(rec.durationSec) + ' &middot; Mode: ' + (rec.mode === "exam" ? "Formal Exam" : "Wayground Practice") + (rec.hasOpenPending ? " &middot; Open-ended question pending manual grading" : "") + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="score-circle">' +
+          '<span class="pct">' + rec.percent + '%</span>' +
+          '<span class="lbl">' + (rec.passed ? "PASSED" : "REVIEW") + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpi-row">' +
+        '<div class="kpi-card"><div class="kpi-label">Points Earned</div><div class="kpi-val">' + rec.earnedPoints + ' / ' + rec.maxPoints + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Auto-Graded Correct</div><div class="kpi-val">' + rec.correctCount + ' / ' + rec.totalQuestions + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Best Streak</div><div class="kpi-val">' + rec.bestStreak + '</div></div>' +
+        '<div class="kpi-card"><div class="kpi-label">Duration</div><div class="kpi-val">' + formatSec(rec.durationSec) + '</div></div>' +
+      '</div>' +
+      '<div class="section-head no-print">' +
+        '<h2>Question-by-Question Review</h2>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button type="button" class="btn btn-outline" id="resPrintBtn">Print Result Slip</button>' +
+          '<button type="button" class="btn btn-navy" id="resHomeBtn">Back to Explore</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:12px;">' + reviewRows + '</div>';
+
+    wrap.querySelector("#resPrintBtn").addEventListener("click", function () { window.print(); });
+    wrap.querySelector("#resHomeBtn").addEventListener("click", function () { switchView("explore"); });
+  }
+
+  // ---------- STUDIO (TEST BUILDER) ----------
+  function renderStudio() {
+    var qz = getQuizById(studioQuizId);
+    studioQuizId = qz.id;
+
+    el("stDept").innerHTML = DEPARTMENTS.map(function (d) {
+      return '<option value="' + escapeHtml(d) + '"' + (d === qz.department ? ' selected' : '') + '>' + escapeHtml(d) + '</option>';
+    }).join("");
+    el("studioQuizPicker").innerHTML = quizzes.map(function (item) {
+      return '<option value="' + escapeHtml(item.id) + '"' + (item.id === qz.id ? ' selected' : '') + '>' + escapeHtml(item.title) + '</option>';
+    }).join("");
+
+    el("stTitle").value = qz.title;
+    el("stCode").value = qz.code;
+    el("stPass").value = qz.passMark || 60;
+    el("stExamMins").value = qz.examMinutes || 10;
+    el("stShuffleQ").checked = Boolean(qz.shuffleQuestions);
+    el("stShuffleO").checked = Boolean(qz.shuffleOptions);
+    el("stShowExplain").checked = qz.showExplanations !== false;
+
+    var qListEl = el("studioQList");
+    el("studioQCount").textContent = "Questions (" + qz.questions.length + ")";
+    qListEl.innerHTML = "";
+    if (studioSelectedQIdx >= qz.questions.length) studioSelectedQIdx = Math.max(0, qz.questions.length - 1);
+
+    qz.questions.forEach(function (q, i) {
+      var item = document.createElement("div");
+      item.className = "q-mini-item" + (i === studioSelectedQIdx ? " active" : "");
+      item.innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--navy);">' +
+          '<span>Q' + (i + 1) + ' &middot; ' + escapeHtml(q.type.toUpperCase()) + '</span>' +
+          '<span class="mono">' + (q.points || 1) + ' pts</span>' +
+        '</div>' +
+        '<div style="font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(q.prompt || "Untitled question") + '</div>';
+      item.addEventListener("click", function () {
+        studioSelectedQIdx = i;
+        renderStudio();
+      });
+      qListEl.appendChild(item);
+    });
+
+    renderStudioEditor(qz);
+  }
+
+  function renderStudioEditor(qz) {
+    var ed = el("studioEditor");
+    var q = qz.questions[studioSelectedQIdx];
+    if (!q) {
+      ed.innerHTML = '<div style="padding:30px;text-align:center;color:var(--muted);">No questions yet. Click <strong>+ Add Question</strong> on the left.</div>';
+      return;
+    }
+
+    var answerCfgHtml = "";
+    if (q.type === "mcq" || q.type === "multi") {
+      var opts = q.options || ["Option 1", "Option 2", "Option 3", "Option 4"];
+      answerCfgHtml = '<div><label class="field-label">' + (q.type === "mcq" ? "Options (select the single correct answer)" : "Options (check ALL correct answers)") + '</label><div style="display:flex;flex-direction:column;gap:8px;">';
+      opts.forEach(function (o, idx) {
+        var isChecked = q.type === "mcq" ? q.correct === idx : (q.correct || []).indexOf(idx) !== -1;
+        answerCfgHtml +=
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<input type="' + (q.type === "mcq" ? "radio" : "checkbox") + '" name="edCorrect" class="ed-corr" data-idx="' + idx + '" style="width:auto;"' + (isChecked ? " checked" : "") + '>' +
+            '<input type="text" class="ed-opt-txt" data-idx="' + idx + '" value="' + escapeHtml(o) + '">' +
+          '</div>';
+      });
+      answerCfgHtml += '</div></div>';
+    } else if (q.type === "tf") {
+      answerCfgHtml =
+        '<div><label class="field-label">Correct Answer</label><div style="display:flex;gap:14px;">' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="edTf" value="0" style="width:auto;"' + (q.correct === 0 ? " checked" : "") + '> True</label>' +
+          '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="radio" name="edTf" value="1" style="width:auto;"' + (q.correct === 1 ? " checked" : "") + '> False</label>' +
+        '</div></div>';
+    } else if (q.type === "blank") {
+      answerCfgHtml =
+        '<div><label class="field-label">Accepted Answers (comma-separated, case-insensitive)</label>' +
+        '<input type="text" id="edBlankAns" value="' + escapeHtml((q.acceptedAnswers || []).join(", ")) + '" placeholder="e.g. hypertension, high blood pressure"></div>';
+    } else if (q.type === "reorder") {
+      answerCfgHtml =
+        '<div><label class="field-label">Steps in CORRECT Order (one per line, top to bottom)</label>' +
+        '<textarea id="edReorderItems" rows="4">' + escapeHtml((q.items || []).join("\n")) + '</textarea></div>';
+    } else {
+      answerCfgHtml = '<div style="font-size:13px;color:var(--muted);background:#f8fafc;padding:10px 12px;border-radius:8px;border:1px solid var(--border);">Open-ended questions are stored with the student submission for manual review in Reports.</div>';
+    }
+
+    ed.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);">' +
+        '<strong style="font-size:15px;color:var(--navy);">Editing Question ' + (studioSelectedQIdx + 1) + '</strong>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<button type="button" class="btn btn-soft btn-sm" id="edDupBtn">Duplicate</button>' +
+          '<button type="button" class="btn btn-danger-soft btn-sm" id="edDelBtn"' + (qz.questions.length <= 1 ? " disabled" : "") + '>Delete</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1.2fr 0.7fr 0.7fr;gap:12px;">' +
+        '<div><label class="field-label">Question Type</label>' +
+          '<select id="edType">' +
+            '<option value="mcq"' + (q.type === "mcq" ? " selected" : "") + '>Multiple Choice</option>' +
+            '<option value="multi"' + (q.type === "multi" ? " selected" : "") + '>Multi-Select (Checkboxes)</option>' +
+            '<option value="tf"' + (q.type === "tf" ? " selected" : "") + '>True / False</option>' +
+            '<option value="blank"' + (q.type === "blank" ? " selected" : "") + '>Fill in the Blank</option>' +
+            '<option value="reorder"' + (q.type === "reorder" ? " selected" : "") + '>Reorder Sequence</option>' +
+            '<option value="open"' + (q.type === "open" ? " selected" : "") + '>Open-Ended</option>' +
+          '</select>' +
+        '</div>' +
+        '<div><label class="field-label">Points</label><input type="number" id="edPoints" min="1" max="20" class="mono" value="' + (q.points || 1) + '"></div>' +
+        '<div><label class="field-label">Practice Timer (sec)</label><input type="number" id="edTimer" min="10" max="300" class="mono" value="' + (q.timer || 30) + '"></div>' +
+      '</div>' +
+      '<div><label class="field-label">Question Prompt</label><textarea id="edPrompt" rows="2">' + escapeHtml(q.prompt || "") + '</textarea></div>' +
+      answerCfgHtml +
+      '<div><label class="field-label">Answer Explanation (shown after practice or in review)</label><input type="text" id="edExplain" value="' + escapeHtml(q.explanation || "") + '" placeholder="Brief rationale..."></div>';
+
+    // Bind editor inputs
+    ed.querySelector("#edType").addEventListener("change", function () {
+      var nt = this.value;
+      q.type = nt;
+      if (nt === "mcq") {
+        q.options = q.options && q.options.length >= 2 ? q.options : ["Option A", "Option B", "Option C", "Option D"];
+        q.correct = typeof q.correct === "number" ? q.correct : 0;
+      } else if (nt === "multi") {
+        q.options = q.options && q.options.length >= 2 ? q.options : ["Option 1", "Option 2", "Option 3", "Option 4"];
+        q.correct = Array.isArray(q.correct) ? q.correct : [0];
+      } else if (nt === "tf") {
+        q.options = ["True", "False"];
+        q.correct = 0;
+      } else if (nt === "blank") {
+        q.acceptedAnswers = q.acceptedAnswers || ["answer"];
+      } else if (nt === "reorder") {
+        q.items = q.items || ["Step 1", "Step 2", "Step 3"];
+      }
+      saveJson(KEYS.quizzes, quizzes);
+      renderStudio();
+    });
+
+    ed.querySelector("#edPoints").addEventListener("change", function () {
+      q.points = Math.max(1, Number(this.value) || 1);
+      saveJson(KEYS.quizzes, quizzes);
+      renderStudio();
+    });
+    ed.querySelector("#edTimer").addEventListener("change", function () {
+      q.timer = Math.max(10, Number(this.value) || 30);
+      saveJson(KEYS.quizzes, quizzes);
+    });
+    ed.querySelector("#edPrompt").addEventListener("input", function () {
+      q.prompt = this.value;
+      saveJson(KEYS.quizzes, quizzes);
+      var mini = el("studioQList").children[studioSelectedQIdx];
+      if (mini) mini.children[1].textContent = q.prompt || "Untitled question";
+    });
+    ed.querySelector("#edExplain").addEventListener("input", function () {
+      q.explanation = this.value;
+      saveJson(KEYS.quizzes, quizzes);
+    });
+
+    ed.querySelectorAll(".ed-opt-txt").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var i = Number(this.getAttribute("data-idx"));
+        q.options[i] = this.value;
+        saveJson(KEYS.quizzes, quizzes);
+      });
+    });
+    ed.querySelectorAll(".ed-corr").forEach(function (chk) {
+      chk.addEventListener("change", function () {
+        var i = Number(this.getAttribute("data-idx"));
+        if (q.type === "mcq") {
+          q.correct = i;
+        } else {
+          var arr = [];
+          ed.querySelectorAll(".ed-corr").forEach(function (box) {
+            if (box.checked) arr.push(Number(box.getAttribute("data-idx")));
+          });
+          q.correct = arr;
+        }
+        saveJson(KEYS.quizzes, quizzes);
+      });
+    });
+    ed.querySelectorAll('input[name="edTf"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        q.correct = Number(this.value);
+        saveJson(KEYS.quizzes, quizzes);
+      });
+    });
+    if (ed.querySelector("#edBlankAns")) {
+      ed.querySelector("#edBlankAns").addEventListener("input", function () {
+        q.acceptedAnswers = this.value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        saveJson(KEYS.quizzes, quizzes);
+      });
+    }
+    if (ed.querySelector("#edReorderItems")) {
+      ed.querySelector("#edReorderItems").addEventListener("input", function () {
+        q.items = this.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        saveJson(KEYS.quizzes, quizzes);
+      });
+    }
+
+    ed.querySelector("#edDupBtn").addEventListener("click", function () {
+      var clone = deepClone(q);
+      clone.id = "q-" + Date.now().toString(36);
+      qz.questions.splice(studioSelectedQIdx + 1, 0, clone);
+      studioSelectedQIdx++;
+      saveJson(KEYS.quizzes, quizzes);
+      renderStudio();
+    });
+    ed.querySelector("#edDelBtn").addEventListener("click", function () {
+      if (qz.questions.length <= 1) return;
+      qz.questions.splice(studioSelectedQIdx, 1);
+      studioSelectedQIdx = Math.max(0, studioSelectedQIdx - 1);
+      saveJson(KEYS.quizzes, quizzes);
+      renderStudio();
+    });
+  }
+
+  function createNewQuizAndOpenStudio() {
+    var code = String(Math.floor(100000 + Math.random() * 900000));
+    var newQz = {
+      id: "btvi-custom-" + Date.now().toString(36),
+      title: "Untitled B.T.V.I Assessment",
+      department: DEPARTMENTS[0],
+      code: code,
+      description: "Custom online assessment created in Test Builder.",
+      passMark: 60,
+      examMinutes: 15,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showExplanations: true,
+      questions: [
+        {
+          id: "q-" + Date.now().toString(36),
+          type: "mcq",
+          points: 2,
+          timer: 45,
+          prompt: "Enter your first question here...",
+          options: ["Option A", "Option B", "Option C", "Option D"],
+          correct: 0,
+          explanation: ""
+        }
+      ]
+    };
+    quizzes.unshift(newQz);
+    saveJson(KEYS.quizzes, quizzes);
+    studioQuizId = newQz.id;
+    studioSelectedQIdx = 0;
+    switchView("studio");
+    showToast("Created new assessment (Code: " + code + ")");
+  }
+
+  function openBulkImportModal() {
+    var qz = getQuizById(studioQuizId);
+    var form = document.createElement("form");
+    form.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+    form.innerHTML =
+      '<div style="font-size:13px;color:#475569;">Paste multiple-choice questions separated by blank lines. Mark the correct option with an asterisk <code>*</code> at the start.</div>' +
+      '<textarea id="bulkTxt" rows="9" class="mono" style="font-size:12px;" placeholder="What is the normal adult body temperature?\n*37.0 C\n34.0 C\n40.5 C\n32.0 C\n\nWhich color model is used for printing?\nRGB\n*CMYK\nHEX\nHSL"></textarea>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+        '<button type="button" class="btn btn-outline" id="bkCancel">Cancel</button>' +
+        '<button type="submit" class="btn btn-navy">Import Questions</button>' +
+      '</div>';
+    form.querySelector("#bkCancel").addEventListener("click", closeModal);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var raw = form.querySelector("#bulkTxt").value.trim();
+      if (!raw) return;
+      var blocks = raw.split(/\n\s*\n/);
+      var added = 0;
+      blocks.forEach(function (blk) {
+        var lines = blk.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        if (lines.length < 3) return;
+        var prompt = lines[0];
+        var opts = [];
+        var correctIdx = 0;
+        for (var i = 1; i < lines.length; i++) {
+          var line = lines[i];
+          if (line.charAt(0) === "*") {
+            correctIdx = opts.length;
+            line = line.slice(1).trim();
+          }
+          opts.push(line);
+        }
+        qz.questions.push({
+          id: "q-" + Date.now().toString(36) + "-" + added,
+          type: "mcq",
+          points: 2,
+          timer: 45,
+          prompt: prompt,
+          options: opts,
+          correct: correctIdx,
+          explanation: ""
+        });
+        added++;
+      });
+      if (added > 0) {
+        saveJson(KEYS.quizzes, quizzes);
+        closeModal();
+        renderStudio();
+        showToast("Imported " + added + " question(s)");
+      }
+    });
+    openModal("Bulk Import Questions", form, true);
+  }
+
+  // ---------- REPORTS & ANALYTICS ----------
+  function renderReports() {
+    var filterSel = el("reportQuizFilter");
+    filterSel.innerHTML = '<option value="all">All Assessments (' + attempts.length + ')</option>' +
+      quizzes.map(function (q) {
+        return '<option value="' + escapeHtml(q.id) + '"' + (q.id === reportQuizFilter ? ' selected' : '') + '>' + escapeHtml(q.title) + '</option>';
+      }).join("");
+
+    var sq = reportSearch.trim().toLowerCase();
+    var rows = attempts.filter(function (a) {
+      if (reportQuizFilter !== "all" && a.quizId !== reportQuizFilter) return false;
+      if (!sq) return true;
+      return a.studentName.toLowerCase().indexOf(sq) !== -1 ||
+        String(a.studentId).toLowerCase().indexOf(sq) !== -1 ||
+        a.department.toLowerCase().indexOf(sq) !== -1;
+    });
+
+    var total = rows.length;
+    var avg = total ? Math.round(rows.reduce(function (s, a) { return s + a.percent; }, 0) / total) : 0;
+    var passCount = rows.filter(function (a) { return a.passed; }).length;
+    var passRate = total ? Math.round((passCount / total) * 100) : 0;
+    var topScore = total ? Math.max.apply(null, rows.map(function (a) { return a.percent; })) : 0;
+
+    el("reportsKpis").innerHTML =
+      '<div class="kpi-card"><div class="kpi-label">Total Submissions</div><div class="kpi-val">' + total + '</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Class Average</div><div class="kpi-val">' + (total ? avg + "%" : "\u2014") + '</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Pass Rate</div><div class="kpi-val" style="color:var(--emerald);">' + (total ? passRate + "%" : "\u2014") + '</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Highest Score</div><div class="kpi-val">' + (total ? topScore + "%" : "\u2014") + '</div></div>';
+
+    var tbody = el("reportsTableBody");
+    tbody.innerHTML = "";
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="padding:30px;text-align:center;color:var(--muted);">No student submissions recorded yet. Have a student join with a test code or click Start Test on Explore.</td></tr>';
+    } else {
+      rows.forEach(function (a) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td style="font-weight:700;color:var(--navy);">' + escapeHtml(a.studentName) + '</td>' +
+          '<td class="mono">' + escapeHtml(a.studentId) + '</td>' +
+          '<td>' + escapeHtml(a.department) + '</td>' +
+          '<td>' + escapeHtml(a.quizTitle) + '</td>' +
+          '<td>' + (a.mode === "exam" ? "Exam" : "Practice") + '</td>' +
+          '<td class="mono">' + a.earnedPoints + ' / ' + a.maxPoints + '</td>' +
+          '<td class="mono" style="font-weight:700;">' + a.percent + '%</td>' +
+          '<td>' + (a.passed ? '<span style="color:var(--emerald);font-weight:700;">Passed</span>' : '<span style="color:var(--rose);font-weight:700;">Needs Review</span>') + '</td>' +
+          '<td style="font-size:12px;color:var(--muted);">' + escapeHtml(formatShortDate(a.submittedAt)) + '</td>' +
+          '<td style="text-align:right;"><button type="button" class="btn btn-outline btn-sm inspect-btn">Inspect</button></td>';
+        tr.querySelector(".inspect-btn").addEventListener("click", function () { openInspectAttemptModal(a); });
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Question-Level Item Analysis
+    var qaBody = el("questionAnalyticsBody");
+    if (reportQuizFilter === "all") {
+      qaBody.innerHTML = '<div style="font-size:13px;color:var(--muted);">Select a specific assessment from the dropdown above to see question-by-question accuracy across submissions.</div>';
+    } else {
+      var targetQz = getQuizById(reportQuizFilter);
+      var qAttempts = attempts.filter(function (a) { return a.quizId === reportQuizFilter; });
+      if (!qAttempts.length) {
+        qaBody.innerHTML = '<div style="font-size:13px;color:var(--muted);">No attempts recorded for this assessment yet.</div>';
+      } else {
+        var html = '<div style="display:flex;flex-direction:column;gap:10px;">';
+        targetQz.questions.forEach(function (q, i) {
+          var right = 0;
+          var counted = 0;
+          qAttempts.forEach(function (att) {
+            var match = (att.breakdown || []).filter(function (b) { return b.qId === q.id; })[0];
+            if (match && match.isCorrect !== null) {
+              counted++;
+              if (match.isCorrect) right++;
+            }
+          });
+          var pct = counted ? Math.round((right / counted) * 100) : null;
+          var barCol = pct === null ? "#94a3b8" : pct >= 70 ? "#059669" : pct >= 45 ? "#d97706" : "#e11d48";
+          html +=
+            '<div style="border:1px solid var(--border);border-radius:10px;padding:12px 14px;">' +
+              '<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:6px;">' +
+                '<span>Q' + (i + 1) + ': ' + escapeHtml(q.prompt) + '</span>' +
+                '<span class="mono" style="color:' + barCol + ';white-space:nowrap;">' + (pct !== null ? pct + "% (" + right + "/" + counted + ")" : "Manual") + '</span>' +
+              '</div>' +
+              '<div style="height:7px;background:#f1f5f9;border-radius:99px;overflow:hidden;"><div style="height:100%;width:' + (pct || 0) + '%;background:' + barCol + ';"></div></div>' +
+            '</div>';
+        });
+        html += '</div>';
+        qaBody.innerHTML = html;
+      }
+    }
+  }
+
+  function openInspectAttemptModal(att) {
+    var box = document.createElement("div");
+    box.style.cssText = "display:flex;flex-direction:column;gap:12px;";
+    var itemsHtml = (att.breakdown || []).map(function (b, idx) {
+      return (
+        '<div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#f8fafc;">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">' +
+            '<span>Q' + (idx + 1) + ' (' + escapeHtml(b.type.toUpperCase()) + ')</span>' +
+            '<span>' + (b.isCorrect === true ? '<span style="color:#059669;">+' + b.points + ' pts</span>' : b.isCorrect === null ? '<span style="color:#b45309;">Manual Review</span>' : '<span style="color:#e11d48;">0/' + b.points + ' pts</span>') + '</span>' +
+          '</div>' +
+          '<div style="font-weight:600;font-size:13px;margin-bottom:4px;">' + escapeHtml(b.prompt) + '</div>' +
+          '<div style="font-size:12px;color:#334155;"><strong>Student:</strong> ' + escapeHtml(b.studentDisplay) + '</div>' +
+          '<div style="font-size:12px;color:#059669;"><strong>Expected:</strong> ' + escapeHtml(b.correctDisplay) + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;background:#14324c;color:#fff;padding:12px 14px;border-radius:10px;">' +
+        '<div><strong>' + escapeHtml(att.studentName) + '</strong> (' + escapeHtml(att.studentId) + ')<div style="font-size:12px;color:#cbd5e1;">' + escapeHtml(att.quizTitle) + '</div></div>' +
+        '<div class="mono" style="font-size:20px;font-weight:800;color:#eeb21b;">' + att.percent + '%</div>' +
+      '</div>' +
+      itemsHtml;
+    openModal("Submission Detail", box, true);
+  }
+
+  // Modal helpers
+  function openModal(title, contentEl, wide) {
+    el("modalTitle").textContent = title;
+    el("modalBox").className = "modal" + (wide ? " wide" : "");
+    var body = el("modalBody");
+    body.innerHTML = "";
+    body.appendChild(contentEl);
+    el("modalBackdrop").classList.remove("hidden");
+  }
+  function closeModal() { el("modalBackdrop").classList.add("hidden"); }
+
+  // Global Event Wiring
+  el("logoHomeBtn").addEventListener("click", function () { switchView("explore"); });
+  el("mainNav").addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".nav-pill");
+    if (!btn) return;
+    switchView(btn.getAttribute("data-view"));
+  });
+  el("headerCreateBtn").addEventListener("click", createNewQuizAndOpenStudio);
+  el("heroNewQuizBtn").addEventListener("click", createNewQuizAndOpenStudio);
+  el("heroReportsBtn").addEventListener("click", function () { switchView("reports"); });
+  el("headerJoinBtn").addEventListener("click", function () {
+    switchView("explore");
+    setTimeout(function () { el("joinCodeInput").focus(); }, 60);
+  });
+
+  el("quickJoinForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = el("joinCodeInput").value.trim();
+    var found = getQuizByCode(code);
+    if (!found) {
+      showToast("No test found with code '" + code + "'. Try 482910 or 319504.");
+      return;
+    }
+    openLaunchModal(found);
+  });
+  document.querySelectorAll(".code-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var code = this.getAttribute("data-code");
+      el("joinCodeInput").value = code;
+      var found = getQuizByCode(code);
+      if (found) openLaunchModal(found);
+    });
+  });
+
+  el("librarySearch").addEventListener("input", function () {
+    librarySearch = this.value;
+    renderExplore();
+  });
+
+  // Studio top bindings
+  ["stTitle", "stDept", "stCode", "stPass", "stExamMins", "stShuffleQ", "stShuffleO", "stShowExplain"].forEach(function (id) {
+    el(id).addEventListener("change", function () {
+      var qz = getQuizById(studioQuizId);
+      qz.title = el("stTitle").value.trim() || qz.title;
+      qz.department = el("stDept").value;
+      qz.code = el("stCode").value.trim() || qz.code;
+      qz.passMark = Math.min(100, Math.max(1, Number(el("stPass").value) || 60));
+      qz.examMinutes = Math.max(1, Number(el("stExamMins").value) || 10);
+      qz.shuffleQuestions = el("stShuffleQ").checked;
+      qz.shuffleOptions = el("stShuffleO").checked;
+      qz.showExplanations = el("stShowExplain").checked;
+      saveJson(KEYS.quizzes, quizzes);
+    });
+  });
+  el("studioQuizPicker").addEventListener("change", function () {
+    studioQuizId = this.value;
+    studioSelectedQIdx = 0;
+    renderStudio();
+  });
+  el("addQuestionBtn").addEventListener("click", function () {
+    var qz = getQuizById(studioQuizId);
+    qz.questions.push({
+      id: "q-" + Date.now().toString(36),
+      type: "mcq",
+      points: 2,
+      timer: 45,
+      prompt: "New question prompt...",
+      options: ["Option A", "Option B", "Option C", "Option D"],
+      correct: 0,
+      explanation: ""
+    });
+    studioSelectedQIdx = qz.questions.length - 1;
+    saveJson(KEYS.quizzes, quizzes);
+    renderStudio();
+  });
+  el("studioSaveBtn").addEventListener("click", function () {
+    saveJson(KEYS.quizzes, quizzes);
+    showToast("Assessment saved to browser library");
+  });
+  el("studioPreviewBtn").addEventListener("click", function () {
+    openLaunchModal(getQuizById(studioQuizId));
+  });
+  el("studioBulkBtn").addEventListener("click", openBulkImportModal);
+
+  // Player topbar & keyboard shortcuts
+  el("plExitBtn").addEventListener("click", function () {
+    if (confirm("Exit this assessment? Unsubmitted progress will be lost.")) {
+      session = null;
+      switchView("explore");
+    }
+  });
+  el("plSidebarSubmitBtn").addEventListener("click", openExamSubmitModal);
+  document.addEventListener("keydown", function (ev) {
+    if (currentView !== "player" || !session) return;
+    if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+    var q = session.questions[session.idx];
+    if (!q || (q.type !== "mcq" && q.type !== "tf")) return;
+    var k = ev.key.toUpperCase();
+    var map = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
+    if (map[k] !== undefined && q.options && map[k] < q.options.length) {
+      if (session.mode !== "exam" && session.checked[q.id]) return;
+      session.answers[q.id] = map[k];
+      if (session.mode !== "exam") evaluatePracticeQuestion(q, false);
+      else renderPlayer();
+    }
+  });
+
+  // Reports bindings
+  el("reportQuizFilter").addEventListener("change", function () {
+    reportQuizFilter = this.value;
+    renderReports();
+  });
+  el("reportSearch").addEventListener("input", function () {
+    reportSearch = this.value;
+    renderReports();
+  });
+  el("exportReportCsvBtn").addEventListener("click", function () {
+    var rows = reportQuizFilter === "all" ? attempts : attempts.filter(function (a) { return a.quizId === reportQuizFilter; });
+    var headers = ["Student Name", "Student ID", "Department", "Assessment", "Code", "Mode", "Points Earned", "Max Points", "Accuracy %", "Status", "Duration (s)", "Submitted At"];
+    var lines = [headers.map(csvEscape).join(",")];
+    rows.forEach(function (a) {
+      lines.push([
+        a.studentName, a.studentId, a.department, a.quizTitle, a.quizCode,
+        a.mode, a.earnedPoints, a.maxPoints, a.percent, a.passed ? "Passed" : "Needs Review",
+        a.durationSec, a.submittedAt
+      ].map(csvEscape).join(","));
+    });
+    triggerDownload(new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" }), "BTVI_Online_Testing_Report.csv");
+    showToast("Exported CSV report");
+  });
+  el("backupJsonBtn").addEventListener("click", function () {
+    var payload = { app: "BRIGHT Online Testing Platform", exportedAt: new Date().toISOString(), quizzes: quizzes, attempts: attempts };
+    triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" }), "BTVI_Testing_Backup.json");
+    showToast("Downloaded JSON backup");
+  });
+  el("restoreJsonBtn").addEventListener("click", function () { el("restoreJsonInput").click(); });
+  el("restoreJsonInput").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || "{}"));
+        if (Array.isArray(parsed.quizzes) && parsed.quizzes.length) {
+          quizzes = parsed.quizzes;
+          saveJson(KEYS.quizzes, quizzes);
+        }
+        if (Array.isArray(parsed.attempts)) {
+          attempts = parsed.attempts;
+          saveJson(KEYS.attempts, attempts);
+        }
+        renderExplore();
+        renderReports();
+        showToast("Backup restored successfully");
+      } catch (e) {
+        showToast("Invalid JSON backup file");
+      }
+    };
+    reader.readAsText(f);
+    this.value = "";
+  });
+  el("clearReportsBtn").addEventListener("click", function () {
+    if (!attempts.length) return;
+    if (confirm("Clear all " + attempts.length + " saved submission reports?")) {
+      attempts = [];
+      saveJson(KEYS.attempts, attempts);
+      renderReports();
+      showToast("Reports cleared");
+    }
+  });
+
+  el("modalCloseBtn").addEventListener("click", closeModal);
+  el("modalBackdrop").addEventListener("click", function (ev) {
+    if (ev.target === el("modalBackdrop")) closeModal();
+  });
+
+  // Inject crisp BTVI Shield SVG logos & boot
+  el("headerLogoSlot").innerHTML = getBtviLogoSvg(46);
+  el("heroLogoSlot").innerHTML = getBtviLogoSvg(148);
+  el("playerLogoSlot").innerHTML = getBtviLogoSvg(40);
+  renderExplore();
+})();
+</script>
+</body>
+</html>
+```
